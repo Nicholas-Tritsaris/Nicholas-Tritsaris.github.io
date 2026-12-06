@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Hanshow Nebular Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#26364d;--text:#e8eef7;--muted:#9aabc1;--accent:#71c7ff;--warn:#ffcf75}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d30);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}header{padding:28px 0 18px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:.3em 0}h2{margin-top:0}p{color:var(--muted)}.tag{display:inline-block;border:1px solid #31516c;border-radius:99px;padding:4px 10px;color:var(--accent);font-size:.82rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:rgba(18,30,48,.92);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}code{background:#09111d;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#b9e3ff;overflow-wrap:anywhere}a{color:var(--accent)}li{margin:.45em 0}.notice{border-left:4px solid var(--warn);padding:12px 16px;background:#2a2418;border-radius:8px;color:#f6e4bf}footer{padding-top:28px;color:var(--muted);font-size:.9rem}
+</style></head><body><main>
+<header><span class="tag">INDEPENDENT HARDWARE RESEARCH</span><h1>Hanshow Nebular Lab</h1><p>Research workspace for the Nebular 346Y-N electronic shelf label and Handy Link configuration.</p></header>
+<div class="notice"><strong>Current status:</strong> research scaffold only. This is not yet a working Handy Link server and does not currently program the label.</div>
+<section class="grid">
+<article class="card"><h2>Target device</h2><p><strong>Hanshow Nebular 346Y-N</strong></p><p>Single-label owner setup. No Hanshow gateway/controller has been confirmed.</p></article>
+<article class="card"><h2>Development host</h2><p><strong>Lenovo Legion · Windows 11</strong></p><p>Local FastAPI diagnostic service, with no public port forwarding.</p></article>
+<article class="card"><h2>Phone app</h2><p><strong>Hanshow Handy Link · iOS</strong></p><p>Config page accepts a server URL; sign-in page asks for username and password. Exact API contract remains unverified.</p></article>
+</section>
+<section class="card"><h2>Start here at school</h2><ol><li>Read the <a href="docs/handy-link-investigation.md">Handy Link investigation plan</a>.</li><li>Read the <a href="docs/label-communication.md">label communication notes</a>.</li><li>Download or clone this repository to your Lenovo.</li><li>Follow the local setup in the README to run the diagnostic service.</li></ol></section>
+<section class="card"><h2>Local diagnostic URL</h2><p>After starting the Python service, test <code>http://127.0.0.1:8080/health</code> on the Lenovo, or <code>http://YOUR-LAPTOP-IP:8080/health</code> from an iPhone on the same Wi-Fi.</p><p>This health endpoint only checks that our own test server is running. It does not validate Handy Link compatibility.</p></section>
+<footer>Do not expose an unfinished server to the public internet. No credentials, tokens, or personal network addresses belong in this public repository.</footer>
+</main></body></html>
