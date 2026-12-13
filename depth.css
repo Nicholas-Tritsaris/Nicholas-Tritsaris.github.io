@@ -42,3 +42,21 @@
   opacity: 0; transition: opacity .4s ease; mix-blend-mode: screen;
 }
 .tilt.tilting .glare { opacity: 1; }
+
+/* background music button (main page) */
+.music {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; color: #f3edff; cursor: pointer; padding: 0;
+  background: rgba(20,12,40,.55); border: 1px solid rgba(205,180,255,.3);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(20,4,60,.5), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: transform .2s ease, background .2s ease;
+}
+.music:hover { transform: scale(1.08); background: rgba(60,30,120,.6); }
+.music svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.music .waves { opacity: 0; transition: opacity .3s; }
+.music.on .waves { opacity: 1; }
+.music.on .x { opacity: 0; }
+.music .x { transition: opacity .3s; }
+.music.on { animation: music-glow 3.2s ease-in-out infinite; }
+@keyframes music-glow { 50% { box-shadow: 0 10px 30px rgba(20,4,60,.5), 0 0 22px rgba(179,136,255,.55), inset 0 1px 0 rgba(255,255,255,.12); } }
