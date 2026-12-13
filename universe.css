@@ -67,16 +67,25 @@
 .cube-wrap.far .cube i::before { animation: none; display: none; }
 .cube-wrap.mid { opacity: .8; }
 
+.shoot-layer { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
 .shoot {
-  position: absolute; top: 0; left: 0; width: 160px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(235,225,255,.95));
-  box-shadow: 0 0 10px rgba(200,170,255,.8);
+  position: absolute; top: 0; left: 0; width: var(--len, 160px); height: 2px; border-radius: 2px;
+  margin-left: calc(var(--len, 160px) * -1); margin-top: -1px;
+  background: linear-gradient(90deg, rgba(180,140,255,0), rgba(200,175,255,.55) 60%, rgba(255,255,255,.98));
+  box-shadow: 0 0 8px rgba(200,170,255,.75), 0 0 18px rgba(150,100,255,.45);
   opacity: 0; transform-origin: right center;
 }
-.shoot.go { animation: shoot 1.4s ease-out forwards; }
+/* bright glowing head */
+.shoot::after {
+  content: ""; position: absolute; right: -4px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 30%, rgba(214,190,255,.8) 45%, rgba(150,100,255,0) 72%);
+  box-shadow: 0 0 12px 3px rgba(210,185,255,.7);
+}
+.shoot.go { animation: shoot var(--dur, 1.4s) cubic-bezier(.3,.1,.6,1) forwards; }
 @keyframes shoot {
-  0%   { opacity: 0; transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scaleX(.3); }
-  15%  { opacity: 1; }
+  0%   { opacity: 0; transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scaleX(.2); }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--x1), var(--y1)) rotate(var(--a)) scaleX(1); }
 }
 

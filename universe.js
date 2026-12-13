@@ -83,18 +83,40 @@
   }, { passive: true });
   requestAnimationFrame(frame);
 
-  // an occasional shooting star
-  var shoot = document.createElement('div');
-  shoot.className = 'shoot';
-  root.appendChild(shoot);
-  function fire() {
-    var x0 = W * (0.2 + Math.random() * 0.7), y0 = H * Math.random() * 0.4;
-    var dx = -(220 + Math.random() * 260), dy = 120 + Math.random() * 140;
-    shoot.style.setProperty('--x0', x0 + 'px'); shoot.style.setProperty('--y0', y0 + 'px');
-    shoot.style.setProperty('--x1', (x0 + dx) + 'px'); shoot.style.setProperty('--y1', (y0 + dy) + 'px');
-    shoot.style.setProperty('--a', (Math.atan2(dy, dx) * 180 / Math.PI + 180) + 'deg');
-    shoot.classList.remove('go'); void shoot.offsetWidth; shoot.classList.add('go');
-    setTimeout(fire, 6000 + Math.random() * 7000);
+  // shooting stars across the whole page, on their own layer over every section
+  var sky = document.createElement('div');
+  sky.className = 'shoot-layer';
+  sky.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(sky);
+  var pool = [];
+  for (var q = 0; q < (small ? 2 : 4); q++) {
+    var st = document.createElement('div');
+    st.className = 'shoot';
+    sky.appendChild(st);
+    pool.push(st);
+    st.addEventListener('animationend', function () { this.classList.remove('go'); });
   }
-  setTimeout(fire, 2500);
+  function fire() {
+    if (!document.hidden) {
+      var st = null;
+      for (var q = 0; q < pool.length; q++) if (!pool[q].classList.contains('go')) { st = pool[q]; break; }
+      if (st) {
+        var leftward = Math.random() < 0.65;                       // most fall right-to-left, some the other way
+        var ang = (18 + Math.random() * 32) * Math.PI / 180;       // 18 to 50 degrees below level
+        var dist = (small ? 220 : 320) + Math.random() * (small ? 180 : 360);
+        var dx = Math.cos(ang) * dist * (leftward ? -1 : 1), dy = Math.sin(ang) * dist;
+        var x0 = W * (leftward ? 0.25 + Math.random() * 0.8 : -0.05 + Math.random() * 0.75);
+        var y0 = H * (-0.05 + Math.random() * 0.7);
+        var len = 120 + Math.random() * 140, dur = 0.9 + Math.random() * 0.9;
+        st.style.setProperty('--x0', x0 + 'px'); st.style.setProperty('--y0', y0 + 'px');
+        st.style.setProperty('--x1', (x0 + dx) + 'px'); st.style.setProperty('--y1', (y0 + dy) + 'px');
+        st.style.setProperty('--a', (Math.atan2(dy, dx) * 180 / Math.PI) + 'deg');
+        st.style.setProperty('--len', len.toFixed(0) + 'px');
+        st.style.setProperty('--dur', dur.toFixed(2) + 's');
+        void st.offsetWidth; st.classList.add('go');
+      }
+    }
+    setTimeout(fire, small ? 3200 + Math.random() * 4000 : 1300 + Math.random() * 2700);
+  }
+  setTimeout(fire, 1200);
 })();
