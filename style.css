@@ -68,6 +68,8 @@ img { display: block; max-width: 100%; }
   font-size: clamp(64px, 14vw, 168px); color: #e9e0ff;
   transform: perspective(900px) rotateX(14deg) rotate(-3deg);
   will-change: transform; isolation: isolate;
+  /* the general h1 style paints a gradient through the text; the per-letter spans make some browsers draw it as a stray copy of a letter, so switch it off here */
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor;
   text-shadow:
     0 1px 0 #cdb8ff, 0 2px 0 #bba1fb, 0 3px 0 #a98af5, 0 4px 0 #9a78ee, 0 5px 0 #8b66e6,
     0 6px 0 #7d56dc, 0 7px 0 #6f48d0, 0 8px 0 #6240c2, 0 9px 0 #5636b0,
