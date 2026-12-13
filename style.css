@@ -72,8 +72,16 @@ img { display: block; max-width: 100%; }
     0 6px 0 #7d56dc, 0 7px 0 #6f48d0, 0 8px 0 #6240c2, 0 9px 0 #5636b0,
     0 14px 18px rgba(20,6,50,.75), 0 0 40px rgba(179,136,255,.45), 0 0 90px rgba(124,77,255,.35);
 }
-.wordmark span { display: inline-block; }
-.wordmark span:last-child { color: #f3edff; }
+.wordmark > span { display: inline-block; }
+.wordmark > span:last-child { color: #f3edff; }
+/* each letter bounces in a gentle wave */
+.wordmark .ch { display: inline-block; animation: letter-wave 2.6s cubic-bezier(.45,0,.35,1) infinite; animation-delay: calc(var(--i) * .11s); will-change: transform; }
+@keyframes letter-wave {
+  0%, 60%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  20% { transform: translateY(-.13em) rotate(-3deg) scale(1.04); }
+  38% { transform: translateY(.025em) rotate(1deg) scale(.99); }
+  48% { transform: translateY(-.02em) rotate(0) scale(1); }
+}
 .hero-star {
   position: relative; z-index: 3; width: clamp(150px, 20vw, 250px); margin: clamp(-92px, -7vw, -48px) auto clamp(-40px, -3vw, -20px);
   animation: star-float 7s ease-in-out infinite;
@@ -183,7 +191,7 @@ a.card:hover, .feature:hover, .person:hover { transform: translateY(-4px); borde
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .stars, .hero-star, .star-svg .star-body { animation: none; }
+  .stars, .hero-star, .star-svg .star-body, .wordmark .ch { animation: none; }
 }
 
 /* Mobile */
