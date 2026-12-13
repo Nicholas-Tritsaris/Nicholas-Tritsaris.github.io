@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Block's Co | Roblox Game Studio</title>
-  <meta name="claude:search" content="A dark purple, space-themed website for the Roblox development group Block's Co. It shows the group's star-and-character emblem, its current game in development, the owner and co-owner Roblox profiles, and buttons to join the Discord, join the Roblox group and follow on X. A one-page studio or fan site.">
+  <meta name="claude:search" content="A dark purple, space-themed website for the Roblox development group Block's Co. It shows the group's banner and logo, its current game in development, the owner and co-owner Roblox profiles, and buttons to join the Discord, join the Roblox group and follow on X. A one-page studio or fan site.">
   <meta name="description" content="Block's Co is a Roblox development group making fun, creative and memorable games. Now building Flip It.">
   <meta name="theme-color" content="#0b0716">
   <meta property="og:title" content="Block's Co">
   <meta property="og:description" content="A Roblox development group making fun, creative and memorable games. Now building Flip It.">
-  <meta property="og:image" content="assets/emblem-1024.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -33,11 +33,13 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="hero-banner" style="background-image:url('assets/hero-bg.svg')"></div>
     <div class="hero-inner">
-      <img class="hero-icon" src="assets/emblem.png" alt="Block's Co logo: a blocky character in a suit reaching for a glowing star">
+      <picture class="hero-art">
+        <source media="(max-width: 720px)" srcset="assets/banner-16x9.jpg">
+        <img src="assets/banner-wide.jpg" width="2172" height="724" alt="Block's Co banner: a Roblox character in a suit reaching for a glowing purple star">
+      </picture>
+      <h1 class="sr-only">Block's Co</h1>
       <p class="eyebrow">Roblox development group</p>
-      <h1>Block's Co</h1>
       <p class="tagline">Fun, creative and memorable gaming experiences, built by a small team with big ideas.</p>
       <div class="buttons">
         <a class="btn btn-discord" href="https://discord.gg/75guHkF5EN" target="_blank" rel="noopener">
