@@ -1,6 +1,7 @@
 /* Block's Co: spinning galaxy and the orbit around the star, drawn on canvas. No libraries. */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GENTLE = reduce ? 0.65 : 1;   // calmer, never frozen
   var small = window.innerWidth < 720;
   var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   var TAU = Math.PI * 2;
@@ -18,7 +19,7 @@
   function watch(el, loop) {
     loop.on = true;
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { loop.on = es[0].isIntersecting; }).observe(el);
+      try { new IntersectionObserver(function (es) { loop.on = es[0].isIntersecting; }).observe(el); } catch (err) { loop.on = true; }
     }
     loops.push(loop);
   }
@@ -56,7 +57,7 @@
     }
     var last = performance.now();
     function draw(now, still) {
-      var dt = Math.min((now - last) / 1000, 0.05); last = now;
+      var dt = Math.min((now - last) / 1000, 0.05) * GENTLE; last = now;
       var w = dim.w, h = dim.h;
       // ease towards the real scroll position so the turn feels smooth
       ssy += (sy - ssy) * (still ? 1 : 0.08);
@@ -101,7 +102,7 @@
       }
     }
     var loop = { draw: draw, resize: function () { dim = size(cv); } };
-    if (reduce) { draw(performance.now(), true); return; }
+    try { draw(performance.now(), true); } catch (err) { if (window.console) console.warn('galaxy', err); return; }
     watch(cv, loop);
   });
 
@@ -132,7 +133,7 @@
     }
     var olast = performance.now();
     function odraw(now, still) {
-      var dt = Math.min((now - olast) / 1000, 0.05); olast = now;
+      var dt = Math.min((now - olast) / 1000, 0.05) * GENTLE; olast = now;
       var w = od.w, h = od.h, sc = w / 600, cx = w / 2, cy = h / 2;
       [bctx, fctx].forEach(function (c) { c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h); c.globalCompositeOperation = 'lighter'; });
       function ctxFor(z) { return z > 0 ? fctx : bctx; }
@@ -189,16 +190,17 @@
       c.restore();
     }
     var oloop = { draw: odraw, resize: function () { od = size(back); size(front); } };
-    if (reduce) odraw(performance.now(), true);
-    else watch(holder, oloop);
+    try { odraw(performance.now(), true); watch(holder, oloop); } catch (err) { if (window.console) console.warn('orbit', err); }
   }
 
-  if (reduce || !loops.length) return;
+  if (!loops.length) return;
   var visible = !document.hidden;
   document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
   addEventListener('resize', function () { loops.forEach(function (l) { l.resize(); }); });
   function tick(now) {
-    if (visible) for (var i = 0; i < loops.length; i++) if (loops[i].on) loops[i].draw(now, false);
+    if (visible) for (var i = 0; i < loops.length; i++) if (loops[i].on) {
+      try { loops[i].draw(now, false); } catch (err) { loops[i].on = false; if (window.console) console.warn('galaxy loop', err); }
+    }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

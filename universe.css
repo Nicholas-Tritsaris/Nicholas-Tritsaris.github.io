@@ -98,7 +98,7 @@
 .card:hover { box-shadow: 0 18px 60px rgba(124,77,255,.28); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cube, .cube i::before, .shoot, .hero-star { animation: none !important; }
+  .cube { animation-duration: calc(var(--t, 30s) * 1.5); }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }
 

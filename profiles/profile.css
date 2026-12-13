@@ -46,5 +46,5 @@ h1 { margin: 0; font-size: 40px; font-weight: 600; line-height: 1.15; min-height
 .role { display: inline-block; margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
 .foot { margin-top: 18px; font-size: 13px; opacity: .7; }
 .foot a { text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) { .fall { display: none; } }
+/* kept on under reduce-motion: some PCs report it with animations switched on */
 @media (max-width: 520px) { h1 { font-size: 32px; } .links a { font-size: 26px; } }

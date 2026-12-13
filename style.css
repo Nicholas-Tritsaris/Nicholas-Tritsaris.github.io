@@ -194,7 +194,9 @@ a.card:hover, .feature:hover, .person:hover { transform: translateY(-4px); borde
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .stars, .hero-star, .star-svg .star-body, .wordmark .ch { animation: none; }
+  /* some PCs report 'reduce motion' even with animations on, so keep the motion, just calmer */
+  .wordmark .ch { animation-duration: 3.6s; }
+  .hero-star { animation-duration: 10s; }
 }
 
 /* Mobile */

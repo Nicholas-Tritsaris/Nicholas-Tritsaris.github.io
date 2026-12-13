@@ -2,6 +2,8 @@
 (function () {
   var script = document.currentScript;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GENTLE = reduce ? 0.65 : 1;   // calmer, never frozen: some PCs report 'reduce' with animations on
+  try {
   var small = window.innerWidth < 720;
   var count = parseInt((script && script.dataset.cubes) || (small ? 9 : 18), 10);
   if (small && script && script.dataset.cubes) count = Math.max(4, Math.round(count * .6));
@@ -46,7 +48,7 @@
 
   var W = innerWidth, H = innerHeight, sy = scrollY, px = 0, py = 0, tpx = 0, tpy = 0, t0 = performance.now();
   function place(now) {
-    var t = (now - t0) / 1000;
+    var t = (now - t0) / 1000 * GENTLE;
     var span = H + 240;
     for (var i = 0; i < cubes.length; i++) {
       var c = cubes[i];
@@ -68,7 +70,7 @@
     }
   }
 
-  if (reduce) { place(t0); return; }
+  place(t0);
 
   function frame(now) {
     px += (tpx - px) * 0.06; py += (tpy - py) * 0.06;
@@ -116,7 +118,8 @@
         void st.offsetWidth; st.classList.add('go');
       }
     }
-    setTimeout(fire, small ? 3200 + Math.random() * 4000 : 1300 + Math.random() * 2700);
+    setTimeout(fire, (small ? 3200 + Math.random() * 4000 : 1300 + Math.random() * 2700) / GENTLE);
   }
   setTimeout(fire, 1200);
+  } catch (err) { if (window.console) console.warn('universe.js', err); }
 })();
