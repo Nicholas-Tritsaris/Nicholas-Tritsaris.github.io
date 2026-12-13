@@ -45,40 +45,58 @@
         b: 0.35 + rnd() * 0.65, tw: rnd() * TAU
       });
     }
-    var tilt = 0.42, rot = -14 * Math.PI / 180, cosR = Math.cos(rot), sinR = Math.sin(rot);
+    var scrolly = cv.dataset.scroll === '1';
+    var sy = scrollY, ssy = scrollY, mx = 0, my = 0, tmx = 0, tmy = 0;
+    if (scrolly) {
+      addEventListener('scroll', function () { sy = scrollY; }, { passive: true });
+      addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5;
+      }, { passive: true });
+    }
     var last = performance.now();
     function draw(now, still) {
       var dt = Math.min((now - last) / 1000, 0.05); last = now;
-      var w = dim.w, h = dim.h, cx = w / 2, cy = h * parseFloat(cv.dataset.cy || '0.5');
-      var R = Math.min(w * 0.48, h * 1.05);
+      var w = dim.w, h = dim.h;
+      // ease towards the real scroll position so the turn feels smooth
+      ssy += (sy - ssy) * (still ? 1 : 0.08);
+      mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+      var k = scrolly ? ssy / Math.max(h, 1) : 0;             // screens scrolled
+      var vel = scrolly ? (sy - ssy) / Math.max(h, 1) : 0;    // how fast you are scrolling
+      var rot = (-14 + k * 38) * Math.PI / 180, cosR = Math.cos(rot), sinR = Math.sin(rot);
+      var tilt = 0.42 + 0.33 * (0.5 - 0.5 * Math.cos(Math.min(k, 3) * 1.05));   // turns to face you
+      var twist = k * 0.9 + vel * 2.2;                        // arms wind tighter as you scroll
+      var cx = w / 2 + Math.sin(k * 1.3) * w * 0.12 + mx * 40;
+      var cy = h * parseFloat(cv.dataset.cy || '0.5') + Math.min(k, 1) * h * 0.08 + my * 30;
+      var R = Math.min(w * 0.48, h * 1.05) * (1 + Math.min(k, 2) * 0.12);
+      if (scrolly) cv.style.opacity = (1 - Math.min(k, 1) * 0.45).toFixed(3);
       ctx.setTransform(cv._d, 0, 0, cv._d, 0, 0);
       if (still) { ctx.clearRect(0, 0, w, h); }
       else {                                                  // fade the last frame for light trails
         ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillStyle = 'rgba(0,0,0,.16)';
+        ctx.fillStyle = 'rgba(0,0,0,' + (0.16 + Math.min(Math.abs(vel) * 0.3, 0.1)).toFixed(3) + ')';
         ctx.fillRect(0, 0, w, h);
       }
       ctx.globalCompositeOperation = 'lighter';
-      // glowing core
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.32);
       g.addColorStop(0, 'rgba(225,205,255,' + (0.10 * alpha) + ')');
       g.addColorStop(1, 'rgba(124,77,255,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.34, R * 0.34 * tilt * 1.6, rot, 0, TAU); ctx.fill();
       for (var i = 0; i < stars.length; i++) {
         var p = stars[i];
-        if (!still) p.a += p.w * dt * speed;
-        var x = Math.cos(p.a) * p.r * R, y = Math.sin(p.a) * p.r * R * tilt;
+        if (!still) p.a += p.w * dt * speed * (1 + Math.min(Math.abs(vel) * 6, 3));
+        var a = p.a + twist * p.r * 2.4;
+        var x = Math.cos(a) * p.r * R, y = Math.sin(a) * p.r * R * tilt;
         var X = cx + x * cosR - y * sinR, Y = cy + x * sinR + y * cosR;
-        var depth = 0.75 + 0.25 * Math.sin(p.a);              // nearer side is brighter and bigger
+        var depth = 0.75 + 0.25 * Math.sin(a);
         var tw = still ? 1 : 0.75 + 0.25 * Math.sin(now / 600 + p.tw);
         var o = p.b * tw * depth * alpha * (1 - p.r * 0.45);
         var s = p.s * depth;
-        ctx.fillStyle = 'rgba(' + p.c + ',' + o.toFixed(3) + ')';
-        if (s > 1.6) {                                        // bright stars get a soft halo
+        if (s > 1.6) {
           ctx.beginPath(); ctx.arc(X, Y, s * 2.2, 0, TAU);
           ctx.fillStyle = 'rgba(' + p.c + ',' + (o * 0.18).toFixed(3) + ')'; ctx.fill();
-          ctx.fillStyle = 'rgba(' + p.c + ',' + o.toFixed(3) + ')';
         }
+        ctx.fillStyle = 'rgba(' + p.c + ',' + o.toFixed(3) + ')';
         ctx.fillRect(X - s / 2, Y - s / 2, s, s);
       }
     }

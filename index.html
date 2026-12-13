@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="universe.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="universe.css?v=7">
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
@@ -34,7 +34,6 @@
   </nav>
 
   <header class="hero" id="top">
-    <canvas class="galaxy galaxy-hero" data-n="1100" data-cy=".46" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-mark">
         <h1 class="wordmark" aria-label="Block's Co."><span>Block’s</span> <span>Co.</span></h1>
@@ -79,7 +78,6 @@
   </header>
 
   <main class="page-main">
-    <canvas class="galaxy galaxy-faint" data-n="520" data-alpha=".55" data-speed=".6" aria-hidden="true"></canvas>
     <section id="about" class="section">
       <p class="eyebrow">Who we are</p>
       <h2>We build original worlds on Roblox</h2>
@@ -187,6 +185,7 @@
       </div>
     </section>
   </main>
+  <canvas class="galaxy galaxy-sky" data-n="1100" data-cy=".42" data-scroll="1" aria-hidden="true"></canvas>
 
   <footer class="footer">
     <img src="assets/icon-512.png" alt="">
@@ -202,8 +201,8 @@
       c.addEventListener('transitionend', () => { c.style.transitionDelay = ''; }, { once: true });
     }));
   </script>
-  <script src="universe.js?v=5"></script>
-  <script src="galaxy.js?v=6"></script>
+  <script src="universe.js?v=7"></script>
+  <script src="galaxy.js?v=7"></script>
   <script>
     // Official X timeline: shown only if it actually loads posts (the account must be public); otherwise the follow card stays.
     window.twttr = window.twttr || { _e: [], ready: function (f) { this._e.push(f); } };
