@@ -65,7 +65,7 @@
     // background video: muted autoplay is all browsers allow, so the sound comes on with the first click, tap or key
     const vid = document.getElementById('bgvid'), snd = document.getElementById('sound');
     const setSound = on => {
-      vid.muted = !on; if (on) { vid.volume = 0.8; vid.play().catch(() => {}); }
+      vid.muted = !on; if (on) { vid.volume = 0.2; vid.play().catch(() => {}); }
       snd.classList.toggle('on', on); snd.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
     };
     vid.play().catch(() => {});
