@@ -130,13 +130,13 @@
       comets.forEach(function (m) {
         var rg = rings[m.k];
         if (!still) m.a += rg.sp * rg.dir * dt;
-        var steps = 34, span = 1.5;
+        var steps = 40, span = 1.9;
         for (var s = steps; s > 0; s--) {
           var a0 = m.a - rg.dir * span * s / steps, a1 = m.a - rg.dir * span * (s - 1) / steps;
           var p0 = pt(m.k, a0, 0), p1 = pt(m.k, a1, 0), f = 1 - s / steps;
           var dep = 0.55 + 0.45 * (p1.z + 1) / 2, c = ctxFor(p1.z);
-          c.strokeStyle = 'rgba(' + (f > 0.7 ? '245,238,255' : '190,155,255') + ',' + (f * f * 0.85 * dep).toFixed(3) + ')';
-          c.lineWidth = (0.6 + f * 3.4) * dep * sc * 1.3; c.lineCap = 'round';
+          c.strokeStyle = 'rgba(' + (f > 0.7 ? '245,238,255' : '190,155,255') + ',' + (Math.min(1, f * f * 1.15) * dep).toFixed(3) + ')';
+          c.lineWidth = (0.8 + f * 4.4) * dep * sc * 1.4; c.lineCap = 'round';
           c.beginPath(); c.moveTo(cx + p0.x * sc, cy + p0.y * sc); c.lineTo(cx + p1.x * sc, cy + p1.y * sc); c.stroke();
         }
         var hp = pt(m.k, m.a, 0), hc = ctxFor(hp.z), hd = 0.6 + 0.4 * (hp.z + 1) / 2;
