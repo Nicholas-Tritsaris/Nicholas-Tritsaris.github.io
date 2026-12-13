@@ -53,15 +53,18 @@
   transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
 .reveal.in { opacity: 1; transform: none; filter: none; }
 
-/* Hero banner glow and depth */
-.hero-art img { animation: banner-glow 7s ease-in-out infinite; will-change: transform; }
-@keyframes banner-glow {
-  50% { box-shadow: 0 0 0 6px rgba(179,136,255,.16), 0 30px 110px rgba(124,77,255,.65); }
-}
 .card { transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
 .card:hover { box-shadow: 0 18px 60px rgba(124,77,255,.28); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cube, .hero-art img, .shoot { animation: none !important; }
+  .cube, .shoot, .swirl, .hero-star { animation: none !important; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }
+
+/* faint galaxy swirls further down the page */
+.page-main::before {
+  content: ""; position: absolute; left: 50%; top: 38%; width: 150vmax; height: 84vmax; translate: -50% -50%;
+  background: url("assets/swirl.svg") center / contain no-repeat; opacity: .35; pointer-events: none; z-index: -1;
+  rotate: 160deg;
+}
+.page-main { isolation: isolate; }

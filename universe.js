@@ -59,10 +59,10 @@
     for (var n = 0; n < nebulas.length; n++) {
       nebulas[n].el.style.transform = 'translate3d(' + (px * 20).toFixed(1) + 'px,' + (-sy * nebulas[n].depth).toFixed(1) + 'px,0)';
     }
-    var art = document.querySelector('.hero-art img');
+    var art = document.querySelector('.hero-mark');
     if (art) {
       var k = Math.min(sy / H, 1);
-      art.style.transform = 'translateY(' + (sy * 0.18).toFixed(1) + 'px) scale(' + (1 - k * 0.06).toFixed(3) + ')';
+      art.style.transform = 'translateY(' + (sy * 0.25).toFixed(1) + 'px) scale(' + (1 - k * 0.08).toFixed(3) + ')';
       art.style.opacity = (1 - k * 0.5).toFixed(3);
     }
   }

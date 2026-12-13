@@ -34,12 +34,29 @@
   </nav>
 
   <header class="hero" id="top">
+    <div class="swirl" aria-hidden="true"></div>
     <div class="hero-inner">
-      <picture class="hero-art">
-        <source media="(max-width: 720px)" srcset="assets/banner-16x9.jpg">
-        <img src="assets/banner-wide.jpg" width="2172" height="724" alt="Block's Co banner: a Roblox character in a suit reaching for a glowing purple star">
-      </picture>
-      <h1 class="sr-only">Block's Co</h1>
+      <div class="hero-mark">
+        <h1 class="wordmark" aria-label="Block's Co."><span>Block’s</span> <span>Co.</span></h1>
+        <div class="hero-star">
+          <svg class="star-svg" viewBox="0 0 400 380" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="sg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d9c6ff" stop-opacity=".9"/><stop offset=".4" stop-color="#9b6bff" stop-opacity=".45"/><stop offset="1" stop-color="#6a3dff" stop-opacity="0"/></radialGradient>
+<linearGradient id="fa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f0ff"/><stop offset="1" stop-color="#b08cff"/></linearGradient>
+<linearGradient id="fb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#5b2fd6"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#e3d4ff" stop-opacity=".25"/></linearGradient>
+</defs>
+<circle cx="200" cy="190" r="185" fill="url(#sg)"/>
+<g class="ring-back"><path d="M18 230 A182 58 -14 0 1 382 150" fill="none" stroke="url(#ring)" stroke-width="3"/></g>
+<g class="star-body">
+<path d="M200 190L200.0 72.0L230.6 147.9Z" fill="url(#fa)"/><path d="M200 190L230.6 147.9L312.2 153.5Z" fill="url(#fb)"/><path d="M200 190L312.2 153.5L249.5 206.1Z" fill="url(#fa)"/><path d="M200 190L249.5 206.1L269.4 285.5Z" fill="url(#fb)"/><path d="M200 190L269.4 285.5L200.0 242.0Z" fill="url(#fa)"/><path d="M200 190L200.0 242.0L130.6 285.5Z" fill="url(#fb)"/><path d="M200 190L130.6 285.5L150.5 206.1Z" fill="url(#fa)"/><path d="M200 190L150.5 206.1L87.8 153.5Z" fill="url(#fb)"/><path d="M200 190L87.8 153.5L169.4 147.9Z" fill="url(#fa)"/><path d="M200 190L169.4 147.9L200.0 72.0Z" fill="url(#fb)"/>
+<polygon points="200.0,98.0 223.8,157.2 287.5,161.6 238.6,202.5 254.1,264.5 200.0,230.6 145.9,264.5 161.4,202.5 112.5,161.6 176.2,157.2" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="200.0,72.0 230.6,147.9 312.2,153.5 249.5,206.1 269.4,285.5 200.0,242.0 130.6,285.5 150.5,206.1 87.8,153.5 169.4,147.9" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g class="ring-front"><path d="M382 150 A182 58 -14 0 1 18 230" fill="none" stroke="url(#ring)" stroke-width="3.5"/></g>
+</svg>
+        </div>
+      </div>
       <p class="eyebrow">Roblox development group</p>
       <p class="tagline">Fun, creative and memorable gaming experiences, built by a small team with big ideas.</p>
       <div class="buttons">
@@ -64,7 +81,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="page-main">
     <section id="about" class="section">
       <p class="eyebrow">Who we are</p>
       <h2>We build original worlds on Roblox</h2>
