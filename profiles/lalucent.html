@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@Vloxsin | Block's Co</title>
+  <meta name="description" content="Vloxsin (LaLucent), owner of Block's Co.">
+  <link rel="icon" type="image/png" href="../assets/vloxsin-avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="profile.css">
+  <style>.bg{background-image:url("../assets/vloxsin-bg.jpg")}.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.55))}.card{background:rgba(20,10,5,.18)}</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="fall" aria-hidden="true"></div>
+  <div class="enter" id="enter" role="button" tabindex="0">click to enter...</div>
+  <a class="back" href="../index.html"><img src="../assets/group-icon.png" alt="">Block's Co</a>
+  <main class="card">
+    <img class="avatar" src="../assets/vloxsin-avatar.png" alt="Vloxsin's avatar">
+    <h1 id="name" aria-label="Vloxsin"></h1>
+    <p class="bio">If I die unknown and a virgin atleast I tried</p>
+    <div class="loc"><i class="fa-solid fa-location-dot"></i>Earth</div>
+    <div class="presence">
+      <img src="../assets/vloxsin-avatar.png" alt="">
+      <div><b>caulculas</b><span class="tag">xd</span><small>reminding my self gotta do japan thingy</small></div>
+    </div>
+    <span class="role" style="background:linear-gradient(90deg,#ffcf5a,#ff9f43);color:#2a1600">Owner of Block's Co</span>
+    <nav class="links"><a href="https://discord.com/caulculas" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><i class="fa-brands fa-discord"></i></a><a href="https://tiktok.com/@mcswight" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://www.roblox.com/users/2040874596/profile" target="_blank" rel="noopener" aria-label="Roblox" title="Roblox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 1 1 18.8 18.8 23 23 5.2 5.2 1Zm8.4 13.9-4.5-1.1 1.1-4.5 4.5 1.1-1.1 4.5Z"/></svg></a><a href="https://youtube.com/@SAMIRUL_OFFICIAL10" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="https://open.spotify.com/user/316na3h7pnm6vtsso3ybllq37t6u" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><i class="fa-brands fa-spotify"></i></a><a href="https://snapchat.com/add/n4rph" target="_blank" rel="noopener" aria-label="Snapchat" title="Snapchat"><i class="fa-brands fa-snapchat"></i></a><a href="https://youtube.com/@AUP_011" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a></nav>
+    <p class="foot">Roblox: <a href="https://www.roblox.com/users/2040874596/profile" target="_blank" rel="noopener">LaLucent (@lolcastbruhh)</a></p>
+  </main>
+  <script>
+  {
+    const name = "Vloxsin";
+    const el = document.getElementById('name');
+    const chars = Array.from(name);
+    let i = 0;
+    const type = () => { el.textContent = chars.slice(0, ++i).join(''); document.title = '@' + el.textContent; if (i < chars.length) setTimeout(type, 140); };
+    const fall = document.querySelector('.fall');
+    const glyph = "\u2745";
+    for (let n = 0; n < 40; n++) {
+      const s = document.createElement('span');
+      s.textContent = glyph;
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (6 + Math.random() * 10) + 'px';
+      s.style.animationDuration = (6 + Math.random() * 8) + 's';
+      s.style.animationDelay = (-Math.random() * 14) + 's';
+      s.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      fall.appendChild(s);
+    }
+    const enter = document.getElementById('enter');
+    const go = () => { enter.classList.add('gone'); type(); };
+    enter.addEventListener('click', go);
+    enter.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
+  }
+  </script>
+</body>
+</html>
