@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "discordId": "944509871208943676",
+  "tab": {
+    "title": "TEHb",
+    "icon": "assets/icon.svg",
+    "useAvatar": false
+  },
+  "theme": {
+    "bg": "#ffffff",
+    "card": "#ffffff",
+    "ink": "#0b0b0b",
+    "soft": "#3a3a3a",
+    "mute": "#8a8a8a",
+    "line": "#e4e4e4",
+    "accent": "#0b0b0b",
+    "font": "Montserrat",
+    "grayscale": true,
+    "cursor": true
+  },
+  "hero": {
+    "enterText": "click to enter",
+    "words": ["tehb", "xxt3ny", "theboss4386"],
+    "media": { "type": "video", "url": "assets/bg.mp4", "poster": "assets/bg-poster.jpg" },
+    "scrollText": "scroll for information"
+  },
+  "profile": {
+    "name": "🛑TEHb",
+    "useDiscordName": false,
+    "showHandle": true,
+    "tagline": "ill do anything for money!!",
+    "location": "Sydney, NSW",
+    "avatar": { "source": "discord", "url": "assets/avatar.jpg" },
+    "decoration": { "source": "discord", "url": "" },
+    "showStatus": true,
+    "showCustomStatus": true,
+    "banner": { "source": "discord", "url": "" },
+    "bio": [
+      "Hi, I'm TEHb, also xxt3ny, nsd._ on Discord and theboss4386 on Roblox. I'm from Sydney and I work on Block's Co, a Roblox dev group.",
+      "You can also find me on [YouTube](https://youtube.com/channel/UCEhjpq9hvH_2TQ09u3jsQrw), [Spotify](https://open.spotify.com/user/31gasrddg4bp7wauts56y6xwt4o4), [Snapchat](https://snapchat.com/add/xxt3ny), [Threads](https://www.threads.com/@xxt3ny), [Steam](https://steamcommunity.com/id/xxt3ny), [Pinterest](https://pinterest.com/xxt3ny), [stats.fm](https://stats.fm/xxt3ny) and [Telegram](https://t.me/xxt3ny)."
+    ]
+  },
+  "badges": [
+    { "label": "Verified", "icon": "fa-solid fa-circle-check", "color": "#3b82f6", "show": true },
+    { "label": "Premium", "icon": "fa-solid fa-gem", "color": "#a855f7", "show": true },
+    { "label": "Owner", "icon": "fa-solid fa-crown", "color": "#eab308", "show": false },
+    { "label": "Developer", "icon": "fa-solid fa-code", "color": "#22c55e", "show": false }
+  ],
+  "connections": [
+    { "label": "Guns.lol", "url": "https://guns.lol/xxt3ny", "icon": "fa-solid fa-gun", "show": true },
+    { "label": "Discord", "url": "https://discord.com/users/944509871208943676", "icon": "fa-brands fa-discord", "show": true },
+    { "label": "Roblox", "url": "https://www.roblox.com/users/1784151161/profile", "icon": "fa-solid fa-cube", "show": true },
+    { "label": "Instagram", "url": "https://instagram.com/xxt3ny", "icon": "fa-brands fa-instagram", "show": true },
+    { "label": "TikTok", "url": "https://tiktok.com/@xxt3ny", "icon": "fa-brands fa-tiktok", "show": true }
+  ],
+  "widgets": [
+    { "type": "discord", "side": "left", "title": "discord", "show": true },
+    { "type": "clock", "side": "left", "title": "sydney time", "tz": "Australia/Sydney", "show": true },
+    { "type": "spotify", "side": "right", "title": "now playing", "show": true },
+    { "type": "text", "side": "right", "title": "status", "text": "working on Block's Co", "show": true }
+  ],
+  "stickers": [],
+  "music": {
+    "fallback": "",
+    "fallbackTitle": "",
+    "fallbackArtist": "",
+    "showLyrics": true
+  },
+  "credit": "designed by hail codax!"
+}
