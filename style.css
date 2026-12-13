@@ -60,14 +60,11 @@ img { display: block; max-width: 100%; }
 .hero { position: relative; z-index: 1; min-height: 100svh; display: grid; place-items: center; padding: 120px 20px 70px; text-align: center; }
 .hero-inner { position: relative; max-width: 1100px; width: 100%; }
 /* Hero: the banner's look, built from real text and SVG */
-.swirl {
-  position: absolute; left: 50%; top: 46%; width: 170vmax; height: 96vmax; translate: -50% -50%;
-  background: url("assets/swirl.svg") center / contain no-repeat;
-  opacity: .9; pointer-events: none; animation: swirl-turn 140s linear infinite;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
-          mask-image: radial-gradient(closest-side, #000 55%, transparent);
+.galaxy-hero {
+  position: absolute; left: 50%; top: 0; width: 100vw; height: 100%; translate: -50% 0; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 46%, #000 45%, transparent);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 46%, #000 45%, transparent);
 }
-@keyframes swirl-turn { to { rotate: 360deg; } }
 .hero-mark { position: relative; margin: 0 auto 30px; padding-top: 10px; will-change: transform; }
 .wordmark {
   position: relative; z-index: 2; margin: 0; line-height: .92; letter-spacing: -.02em; font-weight: 800;
@@ -84,8 +81,11 @@ img { display: block; max-width: 100%; }
   position: relative; z-index: 3; width: clamp(150px, 20vw, 250px); margin: clamp(-92px, -7vw, -48px) auto clamp(-40px, -3vw, -20px);
   animation: star-float 7s ease-in-out infinite;
 }
-.star-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(179,136,255,.75)) drop-shadow(0 0 60px rgba(124,77,255,.5)); }
+.star-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(179,136,255,.75)) drop-shadow(0 0 60px rgba(124,77,255,.5)); }
 .star-svg .star-body { transform-origin: 50% 50%; transform-box: fill-box; animation: star-pulse 4.5s ease-in-out infinite; }
+.orbit { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; pointer-events: none; }
+.orbit-back { z-index: 0; }
+.orbit-front { z-index: 2; }
 @keyframes star-float { 50% { transform: translateY(-12px) rotate(4deg); } }
 @keyframes star-pulse { 50% { filter: brightness(1.18); } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -186,7 +186,7 @@ a.card:hover, .feature:hover, .person:hover { transform: translateY(-4px); borde
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .stars, .swirl, .hero-star, .star-svg .star-body { animation: none; }
+  .stars, .hero-star, .star-svg .star-body { animation: none; }
 }
 
 /* Mobile */

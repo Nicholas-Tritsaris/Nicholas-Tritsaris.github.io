@@ -16,11 +16,41 @@
   animation-delay: var(--d, 0s);
 }
 .cube i {
-  position: absolute; inset: 0; border-radius: calc(var(--s) * .12);
-  background: linear-gradient(135deg, rgba(225,210,255,.28), rgba(140,90,255,.10) 55%, rgba(90,40,200,.16));
-  border: 1px solid rgba(225,210,255,.55);
-  box-shadow: inset 0 0 calc(var(--s) * .35) rgba(179,136,255,.45), 0 0 calc(var(--s) * .4) rgba(124,77,255,.25);
+  position: absolute; inset: 0; border-radius: calc(var(--s) * .14); overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 22% 15%, rgba(255,255,255,.55), rgba(255,255,255,0) 42%),
+    linear-gradient(150deg, var(--hi, #c9adff) 0%, var(--mid, #8a5cff) 48%, var(--lo, #3c1a9c) 100%);
+  border: 1px solid rgba(240,232,255,.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 0 calc(var(--s) * .28) rgba(255,255,255,.22),
+    inset 0 calc(var(--s) * -.18) calc(var(--s) * .3) rgba(40,10,110,.55),
+    0 0 calc(var(--s) * .45) rgba(150,100,255,.45);
+  opacity: .9;
   backface-visibility: visible;
+}
+/* a moving light glint across each face, like polished glass */
+.cube i::before {
+  content: ""; position: absolute; inset: -60%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.0) 42%, rgba(255,255,255,.7) 48%, rgba(255,255,255,0) 54%, transparent 60%);
+  animation: glint var(--g, 6s) ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+/* small sharp highlight in one corner */
+.cube i::after {
+  content: ""; position: absolute; left: 14%; top: 10%; width: 26%; height: 14%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0));
+  transform: rotate(-20deg);
+}
+/* each face shaded differently so the cube reads as solid */
+.cube i:nth-child(1) { --hi: #d9c4ff; --mid: #9a6dff; --lo: #4a22b8; }
+.cube i:nth-child(2) { --hi: #a988ff; --mid: #6a3fe0; --lo: #2b1077; }
+.cube i:nth-child(3) { --hi: #c7aaff; --mid: #8655f5; --lo: #3a1896; }
+.cube i:nth-child(4) { --hi: #b596ff; --mid: #7447e8; --lo: #301284; }
+.cube i:nth-child(5) { --hi: #efe6ff; --mid: #b894ff; --lo: #6a3fe0; }
+.cube i:nth-child(6) { --hi: #8f6cf0; --mid: #5229c4; --lo: #210a5e; }
+@keyframes glint {
+  0%, 55% { transform: translate(-45%, -45%); }
+  85%, 100% { transform: translate(45%, 45%); }
 }
 .cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
 .cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
@@ -32,7 +62,8 @@
   from { transform: rotateX(-20deg) rotateY(0deg) rotateZ(10deg); }
   to   { transform: rotateX(340deg) rotateY(360deg) rotateZ(370deg); }
 }
-.cube-wrap.far { filter: blur(1.5px); opacity: .5; }
+.cube-wrap.far { filter: blur(1.2px); opacity: .55; }
+.cube-wrap.far .cube i::before { animation: none; display: none; }
 .cube-wrap.mid { opacity: .8; }
 
 .shoot {
@@ -57,14 +88,15 @@
 .card:hover { box-shadow: 0 18px 60px rgba(124,77,255,.28); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cube, .shoot, .swirl, .hero-star { animation: none !important; }
+  .cube, .cube i::before, .shoot, .hero-star { animation: none !important; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }
 
-/* faint galaxy swirls further down the page */
-.page-main::before {
-  content: ""; position: absolute; left: 50%; top: 38%; width: 150vmax; height: 84vmax; translate: -50% -50%;
-  background: url("assets/swirl.svg") center / contain no-repeat; opacity: .35; pointer-events: none; z-index: -1;
-  rotate: 160deg;
+/* a faint second galaxy further down the page */
+.page-main { position: relative; isolation: isolate; }
+.galaxy-faint {
+  position: absolute; left: 50%; top: 22%; width: 100vw; height: 110vh; translate: -50% 0;
+  pointer-events: none; z-index: -1; opacity: .8;
+  -webkit-mask-image: radial-gradient(ellipse 55% 50% at 50% 50%, #000 35%, transparent);
+          mask-image: radial-gradient(ellipse 55% 50% at 50% 50%, #000 35%, transparent);
 }
-.page-main { isolation: isolate; }

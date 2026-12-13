@@ -1,0 +1,187 @@
+/* Block's Co: spinning galaxy and the orbit around the star, drawn on canvas. No libraries. */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.innerWidth < 720;
+  var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  var TAU = Math.PI * 2;
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  var loops = [];
+  function size(cv) {
+    var r = cv.getBoundingClientRect(), d = cv.classList.contains('galaxy') ? 1 : DPR;
+    cv.width = Math.max(1, Math.round(r.width * d));
+    cv.height = Math.max(1, Math.round(r.height * d));
+    cv._d = d;
+    return { w: r.width, h: r.height };
+  }
+  function watch(el, loop) {
+    loop.on = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { loop.on = es[0].isIntersecting; }).observe(el);
+    }
+    loops.push(loop);
+  }
+
+  /* ---------- Galaxy: a tilted spiral disc of stars that really turns ---------- */
+  var COLORS = ['233,224,255', '200,170,255', '179,136,255', '150,110,255', '255,190,240', '160,180,255'];
+  document.querySelectorAll('canvas.galaxy').forEach(function (cv) {
+    var n = parseInt(cv.dataset.n || '900', 10);
+    if (small) n = Math.round(n * 0.5);
+    var alpha = parseFloat(cv.dataset.alpha || '1');
+    var speed = parseFloat(cv.dataset.speed || '1');
+    var ctx = cv.getContext('2d');
+    var dim = size(cv);
+    var stars = [];
+    for (var i = 0; i < n; i++) {
+      var arm = i % 3;
+      var r = Math.pow(rnd(), 0.75);                        // 0 centre .. 1 rim
+      var a = arm * TAU / 3 + r * 5.2 + (rnd() - 0.5) * (0.9 - r * 0.5);
+      stars.push({
+        r: r, a: a,
+        w: (0.35 + 0.65 / Math.sqrt(r + 0.08)) * 0.05,     // inner stars turn faster
+        s: rnd() < 0.06 ? 1.6 + rnd() * 1.4 : 0.5 + rnd() * 1.1,
+        c: COLORS[(rnd() * COLORS.length) | 0],
+        b: 0.35 + rnd() * 0.65, tw: rnd() * TAU
+      });
+    }
+    var tilt = 0.42, rot = -14 * Math.PI / 180, cosR = Math.cos(rot), sinR = Math.sin(rot);
+    var last = performance.now();
+    function draw(now, still) {
+      var dt = Math.min((now - last) / 1000, 0.05); last = now;
+      var w = dim.w, h = dim.h, cx = w / 2, cy = h * parseFloat(cv.dataset.cy || '0.5');
+      var R = Math.min(w * 0.48, h * 1.05);
+      ctx.setTransform(cv._d, 0, 0, cv._d, 0, 0);
+      if (still) { ctx.clearRect(0, 0, w, h); }
+      else {                                                  // fade the last frame for light trails
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,.16)';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.globalCompositeOperation = 'lighter';
+      // glowing core
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.32);
+      g.addColorStop(0, 'rgba(225,205,255,' + (0.10 * alpha) + ')');
+      g.addColorStop(1, 'rgba(124,77,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.34, R * 0.34 * tilt * 1.6, rot, 0, TAU); ctx.fill();
+      for (var i = 0; i < stars.length; i++) {
+        var p = stars[i];
+        if (!still) p.a += p.w * dt * speed;
+        var x = Math.cos(p.a) * p.r * R, y = Math.sin(p.a) * p.r * R * tilt;
+        var X = cx + x * cosR - y * sinR, Y = cy + x * sinR + y * cosR;
+        var depth = 0.75 + 0.25 * Math.sin(p.a);              // nearer side is brighter and bigger
+        var tw = still ? 1 : 0.75 + 0.25 * Math.sin(now / 600 + p.tw);
+        var o = p.b * tw * depth * alpha * (1 - p.r * 0.45);
+        var s = p.s * depth;
+        ctx.fillStyle = 'rgba(' + p.c + ',' + o.toFixed(3) + ')';
+        if (s > 1.6) {                                        // bright stars get a soft halo
+          ctx.beginPath(); ctx.arc(X, Y, s * 2.2, 0, TAU);
+          ctx.fillStyle = 'rgba(' + p.c + ',' + (o * 0.18).toFixed(3) + ')'; ctx.fill();
+          ctx.fillStyle = 'rgba(' + p.c + ',' + o.toFixed(3) + ')';
+        }
+        ctx.fillRect(X - s / 2, Y - s / 2, s, s);
+      }
+    }
+    var loop = { draw: draw, resize: function () { dim = size(cv); } };
+    if (reduce) { draw(performance.now(), true); return; }
+    watch(cv, loop);
+  });
+
+  /* ---------- Orbit: crystal shards and comets circling the star in 3D ---------- */
+  var holder = document.querySelector('.hero-star');
+  if (holder) {
+    var back = document.createElement('canvas'), front = document.createElement('canvas');
+    back.className = 'orbit orbit-back'; front.className = 'orbit orbit-front';
+    back.setAttribute('aria-hidden', 'true'); front.setAttribute('aria-hidden', 'true');
+    holder.insertBefore(back, holder.firstChild); holder.appendChild(front);
+    var bctx = back.getContext('2d'), fctx = front.getContext('2d');
+    var od = size(back); size(front);
+
+    // two tilted rings, in star-SVG units (400 x 380, centre 200,190), drawn on a canvas 1.5x wider
+    var rings = [
+      { rx: 182, ry: 56, rot: -14, dir: 1, sp: 0.55 },
+      { rx: 150, ry: 34, rot: 22, dir: -1, sp: 0.8 }
+    ];
+    var shards = [], dust = [], comets = [];
+    for (var i = 0; i < (small ? 10 : 16); i++) shards.push({ k: i % 2 ? 0 : (i % 4 ? 0 : 1), a: rnd() * TAU, j: (rnd() - 0.5) * 10, s: 3 + rnd() * 4, spin: rnd() * TAU, vs: (rnd() - 0.5) * 3 });
+    for (i = 0; i < (small ? 40 : 80); i++) dust.push({ k: rnd() < 0.7 ? 0 : 1, a: rnd() * TAU, j: (rnd() - 0.5) * 16, s: 0.6 + rnd() * 1.2, tw: rnd() * TAU });
+    comets.push({ k: 0, a: 0.4 }, { k: 0, a: 0.4 + Math.PI }, { k: 1, a: 2.1 });
+
+    function pt(k, a, j) {
+      var rg = rings[k], rr = rg.rot * Math.PI / 180;
+      var x = Math.cos(a) * (rg.rx + j), y = Math.sin(a) * (rg.ry + j * 0.3);
+      return { x: x * Math.cos(rr) - y * Math.sin(rr), y: x * Math.sin(rr) + y * Math.cos(rr), z: Math.sin(a) };
+    }
+    var olast = performance.now();
+    function odraw(now, still) {
+      var dt = Math.min((now - olast) / 1000, 0.05); olast = now;
+      var w = od.w, h = od.h, sc = w / 600, cx = w / 2, cy = h / 2;
+      [bctx, fctx].forEach(function (c) { c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h); c.globalCompositeOperation = 'lighter'; });
+      function ctxFor(z) { return z > 0 ? fctx : bctx; }
+      // dust
+      dust.forEach(function (d) {
+        if (!still) d.a += rings[d.k].sp * rings[d.k].dir * dt * 0.6;
+        var p = pt(d.k, d.a, d.j), c = ctxFor(p.z), dep = 0.55 + 0.45 * (p.z + 1) / 2;
+        var o = (still ? 0.6 : 0.45 + 0.35 * Math.sin(now / 400 + d.tw)) * dep;
+        c.fillStyle = 'rgba(225,212,255,' + o.toFixed(3) + ')';
+        c.beginPath(); c.arc(cx + p.x * sc, cy + p.y * sc, d.s * dep * sc * 1.4, 0, TAU); c.fill();
+      });
+      // comets with gradient light trails
+      comets.forEach(function (m) {
+        var rg = rings[m.k];
+        if (!still) m.a += rg.sp * rg.dir * dt;
+        var steps = 34, span = 1.5;
+        for (var s = steps; s > 0; s--) {
+          var a0 = m.a - rg.dir * span * s / steps, a1 = m.a - rg.dir * span * (s - 1) / steps;
+          var p0 = pt(m.k, a0, 0), p1 = pt(m.k, a1, 0), f = 1 - s / steps;
+          var dep = 0.55 + 0.45 * (p1.z + 1) / 2, c = ctxFor(p1.z);
+          c.strokeStyle = 'rgba(' + (f > 0.7 ? '245,238,255' : '190,155,255') + ',' + (f * f * 0.85 * dep).toFixed(3) + ')';
+          c.lineWidth = (0.6 + f * 3.4) * dep * sc * 1.3; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(cx + p0.x * sc, cy + p0.y * sc); c.lineTo(cx + p1.x * sc, cy + p1.y * sc); c.stroke();
+        }
+        var hp = pt(m.k, m.a, 0), hc = ctxFor(hp.z), hd = 0.6 + 0.4 * (hp.z + 1) / 2;
+        var X = cx + hp.x * sc, Y = cy + hp.y * sc, R = 16 * hd * sc;
+        var g = hc.createRadialGradient(X, Y, 0, X, Y, R);
+        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.25, 'rgba(210,185,255,.6)'); g.addColorStop(1, 'rgba(124,77,255,0)');
+        hc.fillStyle = g; hc.beginPath(); hc.arc(X, Y, R, 0, TAU); hc.fill();
+        sparkle(hc, X, Y, 9 * hd * sc, now / 900, 0.9);
+      });
+      // crystal shards: little faceted diamonds that tumble as they orbit
+      shards.forEach(function (d) {
+        var rg = rings[d.k];
+        if (!still) { d.a += rg.sp * rg.dir * dt * 0.8; d.spin += d.vs * dt; }
+        var p = pt(d.k, d.a, d.j), c = ctxFor(p.z), dep = 0.5 + 0.5 * (p.z + 1) / 2;
+        var X = cx + p.x * sc, Y = cy + p.y * sc, s = d.s * dep * sc * 1.5, sq = Math.abs(Math.cos(d.spin));
+        c.save(); c.translate(X, Y); c.rotate(d.spin * 0.4);
+        c.globalAlpha = 0.55 + 0.45 * dep;
+        c.fillStyle = 'rgba(230,218,255,.9)';
+        c.beginPath(); c.moveTo(0, -s * 1.6); c.lineTo(s * (0.35 + sq * 0.65), 0); c.lineTo(0, s * 1.6); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(140,95,255,.85)';
+        c.beginPath(); c.moveTo(0, -s * 1.6); c.lineTo(-s * (0.35 + (1 - sq) * 0.65), 0); c.lineTo(0, s * 1.6); c.closePath(); c.fill();
+        c.globalAlpha = 1; c.restore();
+        if (sq > 0.92 && dep > 0.7) sparkle(c, X, Y, s * 2.2, 0, 0.5);
+      });
+    }
+    function sparkle(c, x, y, r, a, o) {
+      c.save(); c.translate(x, y); c.rotate(a);
+      c.fillStyle = 'rgba(255,255,255,' + o + ')';
+      c.beginPath();
+      c.moveTo(0, -r); c.quadraticCurveTo(0, 0, r, 0); c.quadraticCurveTo(0, 0, 0, r);
+      c.quadraticCurveTo(0, 0, -r, 0); c.quadraticCurveTo(0, 0, 0, -r); c.fill();
+      c.restore();
+    }
+    var oloop = { draw: odraw, resize: function () { od = size(back); size(front); } };
+    if (reduce) odraw(performance.now(), true);
+    else watch(holder, oloop);
+  }
+
+  if (reduce || !loops.length) return;
+  var visible = !document.hidden;
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
+  addEventListener('resize', function () { loops.forEach(function (l) { l.resize(); }); });
+  function tick(now) {
+    if (visible) for (var i = 0; i < loops.length; i++) if (loops[i].on) loops[i].draw(now, false);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();

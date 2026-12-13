@@ -37,6 +37,7 @@
     cube.style.setProperty('--s', size + 'px');
     cube.style.setProperty('--t', (18 + rnd() * 30).toFixed(1) + 's');
     cube.style.setProperty('--d', (-rnd() * 40).toFixed(1) + 's');
+    cube.style.setProperty('--g', (5 + rnd() * 5).toFixed(1) + 's');
     for (var f = 0; f < 6; f++) cube.appendChild(document.createElement('i'));
     wrap.appendChild(cube);
     root.appendChild(wrap);
