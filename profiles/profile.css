@@ -70,3 +70,4 @@ h1 { margin: 0; font-size: 40px; font-weight: 600; line-height: 1.15; min-height
 .card.tilt { transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
 .card.tilting { transition: transform .12s linear, box-shadow .35s ease; }
 .card .avatar { box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+.sound[hidden] { display: none; }
