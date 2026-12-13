@@ -1,0 +1,44 @@
+/* Block's Co depth: layered parallax, 3D tilt cards and soft depth of field. Works with depth.js. */
+:root { --mx: 0; --my: 0; --dg: 1; }
+
+/* containers give their cards a 3D stage */
+.grid4, .grid3, .team, .embeds, .section { perspective: 1100px; }
+
+/* far background layers drift against the mouse, near ones with it */
+.stars { translate: calc(var(--mx) * -10px * var(--dg)) calc(var(--my) * -8px * var(--dg)); }
+.hero .wordmark { translate: calc(var(--mx) * -16px * var(--dg)) calc(var(--my) * -10px * var(--dg)); }
+.hero .hero-star { translate: calc(var(--mx) * 26px * var(--dg)) calc(var(--my) * 18px * var(--dg)); }
+.hero .eyebrow, .hero .tagline { translate: calc(var(--mx) * -7px * var(--dg)) calc(var(--my) * -5px * var(--dg)); }
+.hero .buttons { translate: calc(var(--mx) * 10px * var(--dg)) calc(var(--my) * 7px * var(--dg)); }
+.hero .stats { translate: calc(var(--mx) * 16px * var(--dg)) calc(var(--my) * 10px * var(--dg)); }
+.nav { translate: calc(var(--mx) * 4px * var(--dg)) 0; }
+
+/* sections: headings float above the content and drift at their own speed while scrolling;
+   anything far from the middle of the screen goes slightly soft, like a camera's focus */
+.section > .eyebrow { translate: 0 calc(var(--sp, 0) * -34px * var(--dg)); }
+.section > h2 { translate: 0 calc(var(--sp, 0) * -22px * var(--dg)); }
+.section > .lead { translate: 0 calc(var(--sp, 0) * -10px * var(--dg)); }
+.section > .eyebrow, .section > h2, .section > .lead {
+  filter: blur(calc(max(var(--spa, 0) - .35, 0) * 3px));
+  opacity: calc(1 - max(var(--spa, 0) - .45, 0) * .7);
+}
+.section > .grid4, .section > .grid3, .section > .team, .section > .embeds, .section > .project {
+  translate: 0 calc(var(--sp, 0) * 16px * var(--dg));
+  scale: calc(1 - var(--spa, 0) * .035);
+}
+
+/* 3D tilt cards */
+.tilt { position: relative; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, rotate .7s cubic-bezier(.2,.8,.2,1); }
+.tilt.tilting { transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, rotate .12s linear;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),
+    calc(var(--cx, 0) * -26px) calc(var(--cy, 0) * -26px + 26px) 60px rgba(20,4,60,.55),
+    0 0 40px rgba(124,77,255,.18); }
+.tilt > :not(.glare) { transition: translate .5s cubic-bezier(.2,.8,.2,1); }
+.tilt.tilting > :not(.glare) { transition: translate .12s linear; translate: calc(var(--cx, 0) * 7px) calc(var(--cy, 0) * 7px); }
+.tilt.tilting .emoji, .tilt.tilting .avatar, .tilt.tilting .brandicon, .tilt.tilting .project-art { translate: calc(var(--cx, 0) * 16px) calc(var(--cy, 0) * 16px); transition: translate .12s linear; }
+.glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.16), rgba(255,255,255,0) 55%);
+  opacity: 0; transition: opacity .4s ease; mix-blend-mode: screen;
+}
+.tilt.tilting .glare { opacity: 1; }

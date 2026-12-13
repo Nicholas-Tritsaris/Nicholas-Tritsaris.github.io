@@ -59,3 +59,14 @@ h1 { margin: 0; font-size: 40px; font-weight: 600; line-height: 1.15; min-height
 }
 .sound:hover { transform: scale(1.08); background: rgba(0,0,0,.55); }
 .sound.on .fa-volume-xmark, .sound:not(.on) .fa-volume-high { display: none; }
+
+/* depth: the video sits far back, the falling layer in the middle, the card up front */
+.bgvid { scale: 1.08; translate: calc(var(--mx, 0) * -26px * var(--dg, 1)) calc(var(--my, 0) * -18px * var(--dg, 1)); }
+.bg { scale: 1.06; translate: calc(var(--mx, 0) * -26px * var(--dg, 1)) calc(var(--my, 0) * -18px * var(--dg, 1)); }
+.fall { translate: calc(var(--mx, 0) * -10px * var(--dg, 1)) calc(var(--my, 0) * -7px * var(--dg, 1)); }
+.back { translate: calc(var(--mx, 0) * 6px * var(--dg, 1)) calc(var(--my, 0) * 4px * var(--dg, 1)); }
+.card { translate: calc(var(--mx, 0) * 10px * var(--dg, 1)) calc(var(--my, 0) * 8px * var(--dg, 1));
+  box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 10px 30px rgba(0,0,0,.35); }
+.card.tilt { transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.card.tilting { transition: transform .12s linear, box-shadow .35s ease; }
+.card .avatar { box-shadow: 0 14px 30px rgba(0,0,0,.5); }
