@@ -16,7 +16,11 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: radial-gradient(ellipse at 50% -10%, #2a1652 0, var(--bg) 60%) fixed, var(--bg);
+  background:
+    linear-gradient(rgba(11,7,22,.12), rgba(11,7,22,.22)),
+    url("assets/background.svg") center center / cover fixed,
+    radial-gradient(ellipse at 50% -10%, #2a1652 0, var(--bg) 60%),
+    var(--bg);
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;

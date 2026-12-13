@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="universe.css">
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
@@ -155,6 +156,11 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold: .12});
     document.querySelectorAll('.section, .card').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    document.querySelectorAll('.grid3, .grid4, .team').forEach(g => [...g.children].forEach((c, i) => {
+      c.style.transitionDelay = (i * 0.12) + 's';
+      c.addEventListener('transitionend', () => { c.style.transitionDelay = ''; }, { once: true });
+    }));
   </script>
+  <script src="universe.js"></script>
 </body>
 </html>
