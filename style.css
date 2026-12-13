@@ -66,8 +66,8 @@ body.gray .banner video, body.gray .banner img { filter: grayscale(1) contrast(1
 .side:empty { display: none; }
 .card { border: 1px solid var(--line); border-radius: 26px; background: var(--card); padding: 44px; box-shadow: 0 1px 2px rgba(0,0,0,.03); position: relative; }
 .profile { overflow: hidden; transform-style: preserve-3d; }
-.pbanner { margin: -44px -44px 0; height: 0; overflow: hidden; position: relative; transition: height .5s var(--ease); }
-.pbanner.on { height: 170px; margin-bottom: -56px; }
+.pbanner { margin: 0 -44px; height: 0; overflow: hidden; position: relative; transition: height .5s var(--ease); }
+.pbanner.on { height: 170px; margin: -44px -44px -56px; }
 .pbanner img, .pbanner .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pbanner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, var(--card)); }
 .head { display: flex; align-items: center; gap: 26px; padding-bottom: 32px; border-bottom: 1px solid var(--line); position: relative; }
@@ -186,7 +186,7 @@ body.editing .stk.drag { cursor: grabbing; }
   .snap { scroll-snap-type: y proximity; }
   .sec { padding: 28px 14px 70px; }
   .card { padding: 26px 22px; border-radius: 20px; }
-  .pbanner { margin: -26px -22px 0; } .pbanner.on { height: 120px; margin-bottom: -50px; }
+  .pbanner { margin: 0 -22px; } .pbanner.on { height: 120px; margin: -26px -22px -50px; }
   .head { flex-direction: column; text-align: center; gap: 16px; padding-bottom: 24px; }
   .who h1 { justify-content: center; } .cstatus { justify-content: center; }
   .meta { justify-content: center; }
