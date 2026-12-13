@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>TEHb</title>
+  <meta name="description" content="TEHb: ill do anything for money!!">
+  <meta property="og:title" content="TEHb">
+  <meta property="og:description" content="ill do anything for money!!">
+  <meta property="og:image" content="assets/avatar.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root { --ink: #0b0b0b; --soft: #3a3a3a; --mute: #8a8a8a; --line: #e4e4e4; --bg: #ffffff; }
+    * { box-sizing: border-box; min-width: 0; }
+    html, body { margin: 0; height: 100%; }
+    body { font-family: Montserrat, ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: var(--bg);
+      -webkit-font-smoothing: antialiased; overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    body, button { cursor: url("assets/cursor.png") 16 12, auto; }
+    a, button, [role="slider"] { cursor: url("assets/cursor.png") 16 12, pointer !important; }
+    a.u { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c9c9c9; }
+
+    /* full-screen sections that snap, like a slideshow */
+    .snap { height: 100svh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .snap::-webkit-scrollbar { display: none; }
+    section { height: 100svh; scroll-snap-align: start; position: relative; display: grid; place-items: center; padding: 32px 20px; }
+
+    /* click to enter: the whole page sits blurred behind it */
+    .enter { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; cursor: pointer; border: 0; padding: 0;
+      background: rgba(120,120,120,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      font: 700 40px Montserrat, sans-serif; letter-spacing: .04em; color: #f4f4f4; transition: opacity .7s ease, visibility .7s; }
+    .enter.gone { opacity: 0; visibility: hidden; }
+    @media (max-width: 600px) { .enter { font-size: 28px; } }
+
+    /* section 1 */
+    .hero { display: flex; flex-direction: column; align-items: center; gap: 46px; width: 100%; }
+    .banner { width: min(620px, 100%); aspect-ratio: 620 / 260; overflow: hidden; border-radius: 4px; background: #eee; }
+    .banner { position: relative; }
+    .banner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: grayscale(1) contrast(1.2) brightness(1.35); }
+    .banner::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.7px) 0 0 / 4px 4px; mix-blend-mode: screen; }
+    .banner::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      box-shadow: inset 0 0 60px 18px #fff; }
+        .logo { font-size: clamp(48px, 9vw, 76px); font-weight: 700; letter-spacing: -.02em; line-height: 1; min-height: 1em; white-space: nowrap; }
+    .logo .cur { font-weight: 400; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .down { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: none; border: 0; cursor: pointer; font: 500 14px Montserrat, sans-serif; letter-spacing: .04em; color: var(--soft); }
+    .down i { font-size: 14px; animation: nudge 2s ease-in-out infinite; }
+    @keyframes nudge { 50% { translate: 0 4px; } }
+
+    /* dots on the right */
+    .dots { position: fixed; right: 14px; top: 50%; translate: 0 -50%; z-index: 10; display: flex; flex-direction: column; gap: 10px; }
+    .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; cursor: pointer; background: #b9b9b9; transition: height .3s ease, background .3s ease; }
+    .dots button.on { height: 22px; background: var(--ink); }
+
+    /* section 2 */
+    .info { width: min(1150px, 100%); display: flex; flex-direction: column; gap: 32px; }
+    .card { border: 1px solid var(--line); border-radius: 26px; background: #fff; padding: 44px; box-shadow: 0 1px 2px rgba(0,0,0,.03);
+      opacity: 0; translate: 0 20px; transition: opacity .7s ease, translate .7s cubic-bezier(.2,.8,.2,1); }
+    .card.show { opacity: 1; translate: 0 0; }
+    .card + .card { transition-delay: .12s; }
+    .head { display: flex; align-items: center; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+    .pfp { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex: none; filter: grayscale(1); transition: filter .5s ease; }
+    .pfp:hover { filter: none; }
+    .head h1 { margin: 0 0 12px; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+    .tagline { margin: 0 0 18px; font-size: 15px; color: var(--soft); }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 14px; font-weight: 500; }
+    .meta > * { display: inline-flex; align-items: center; gap: 8px; }
+    .meta i { font-size: 17px; }
+    .meta a { transition: opacity .2s; } .meta a:hover { opacity: .55; }
+    .bio { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 48px; padding-top: 28px; font-size: 15px; line-height: 1.75; color: var(--soft); }
+    .bio p { margin: 0; }
+
+    .player { display: flex; gap: 16px; align-items: center; padding: 22px 24px; }
+    .player[hidden] { display: none; }
+    .cover { width: 80px; height: 80px; border-radius: 8px; flex: none; object-fit: cover; background: #eee; }
+    .track { flex: 1; }
+    .track b { display: block; font-size: 16px; font-weight: 700; }
+    .track span { display: block; font-size: 13px; color: var(--mute); margin-bottom: 8px; }
+    .row { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+    .pp { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 13px; flex: none; }
+    .skip { border: 0; background: none; cursor: pointer; font-size: 14px; color: var(--ink); padding: 0; }
+    .seek { flex: 1; height: 6px; border-radius: 3px; background: #e6e6e6; position: relative; cursor: pointer; }
+    .seek i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 3px; background: var(--ink); }
+
+    .credit { position: absolute; bottom: 18px; left: 50%; translate: -50% 0; font-size: 12px; color: var(--mute); white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      section { padding: 24px 14px; }
+      .card { padding: 26px 22px; border-radius: 20px; }
+      .head { flex-direction: column; text-align: center; gap: 16px; padding-bottom: 24px; }
+      .meta { justify-content: center; }
+      .pfp { width: 120px; height: 120px; }
+      .bio { grid-template-columns: 1fr; padding-top: 22px; font-size: 14px; line-height: 1.65; }
+      .info { gap: 18px; }
+      .cover { width: 60px; height: 60px; }
+      #info { place-items: start center; overflow-y: auto; }
+      .dots { right: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .snap { scroll-behavior: auto; } .down i { animation: none; } }
+  </style>
+</head>
+<body>
+  <button class="enter" id="enter" type="button">click to enter</button>
+
+  <nav class="dots" aria-label="Section navigation">
+    <button type="button" class="on" data-go="top" aria-label="Go to section 1"></button>
+    <button type="button" data-go="info" aria-label="Go to section 2"></button>
+  </nav>
+
+  <main class="snap" id="snap">
+    <section id="top">
+      <div class="hero">
+        <div class="banner" aria-hidden="true"><video id="bv" autoplay muted loop playsinline preload="auto" poster="assets/bg-poster.jpg"><source src="assets/bg.mp4" type="video/mp4"></video></div>
+        <div class="logo" aria-label="tehb"><span id="type"></span><span class="cur" aria-hidden="true">_</span></div>
+      </div>
+      <button class="down" type="button" data-go="info" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i>scroll for information</button>
+    </section>
+
+    <section id="info">
+      <div class="info">
+        <article class="card">
+          <div class="head">
+            <img class="pfp" src="assets/avatar.jpg" alt="TEHb">
+            <div>
+              <h1>🛑TEHb</h1>
+              <p class="tagline">ill do anything for money!!</p>
+              <div class="meta">
+                <span><i class="fa-solid fa-location-dot"></i>Sydney, NSW</span>
+                <a href="https://guns.lol/xxt3ny" target="_blank" rel="noopener"><i class="fa-solid fa-gun"></i>Guns.lol</a>
+                <a href="https://discord.com/users/944509871208943676" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i>Discord</a>
+                <a href="https://www.roblox.com/users/1784151161/profile" target="_blank" rel="noopener"><i class="fa-solid fa-cube"></i>Roblox</a>
+                <a href="https://instagram.com/xxt3ny" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a>
+                <a href="https://tiktok.com/@xxt3ny" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i>TikTok</a>
+              </div>
+            </div>
+          </div>
+          <div class="bio">
+            <p>Hi, I'm TEHb, also xxt3ny, nsd._ on Discord and theboss4386 on Roblox. I'm from Sydney and I work on Block's Co, a Roblox dev group.</p>
+            <p>You can also find me on <a class="u" href="https://youtube.com/channel/UCEhjpq9hvH_2TQ09u3jsQrw" target="_blank" rel="noopener">YouTube</a>, <a class="u" href="https://open.spotify.com/user/31gasrddg4bp7wauts56y6xwt4o4" target="_blank" rel="noopener">Spotify</a>, <a class="u" href="https://snapchat.com/add/xxt3ny" target="_blank" rel="noopener">Snapchat</a>, <a class="u" href="https://www.threads.com/@xxt3ny" target="_blank" rel="noopener">Threads</a>, <a class="u" href="https://steamcommunity.com/id/xxt3ny" target="_blank" rel="noopener">Steam</a>, <a class="u" href="https://pinterest.com/xxt3ny" target="_blank" rel="noopener">Pinterest</a>, <a class="u" href="https://stats.fm/xxt3ny" target="_blank" rel="noopener">stats.fm</a> and <a class="u" href="https://t.me/xxt3ny" target="_blank" rel="noopener">Telegram</a>.</p>
+          </div>
+        </article>
+
+        <article class="card player" id="player" hidden>
+          <img class="cover" src="assets/avatar.jpg" alt="">
+          <div class="track">
+            <b id="song">Entropy</b>
+            <span id="artist">Awkward Marina</span>
+            <div class="row">
+              <button class="pp" id="pp" type="button" aria-label="Play"><i class="fa-solid fa-play"></i></button>
+              <button class="skip" id="skip" type="button" aria-label="Restart"><i class="fa-solid fa-forward-step"></i></button>
+              <span id="cur">0:00</span>
+              <div class="seek" id="seek" role="slider" aria-label="Seek"><i id="bar"></i></div>
+              <span id="dur">0:00</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <span class="credit">xxt3ny</span>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    var snap = document.getElementById('snap'), dots = document.querySelectorAll('.dots button');
+    document.querySelectorAll('[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () { document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth' }); });
+    });
+
+    // light up the right dot and fade the cards in
+    var cards = document.querySelectorAll('.card');
+    snap.addEventListener('scroll', function () {
+      var i = Math.round(snap.scrollTop / snap.clientHeight);
+      dots.forEach(function (d, n) { d.classList.toggle('on', n === i); });
+      if (i >= 1) cards.forEach(function (c) { c.classList.add('show'); });
+    }, { passive: true });
+
+    // typewriter: types, waits, deletes, types again
+    var words = ['tehb', 'xxt3ny', 'theboss4386'], el = document.getElementById('type');
+    function type() {
+      var w = 0, i = 0, dir = 1;
+      (function step() {
+        var word = words[w];
+        i += dir; el.textContent = word.slice(0, i);
+        if (dir > 0 && i >= word.length) { dir = -1; return setTimeout(step, 2400); }
+        if (dir < 0 && i <= 0) { dir = 1; w = (w + 1) % words.length; return setTimeout(step, 450); }
+        setTimeout(step, dir > 0 ? 130 : 60);
+      })();
+    }
+
+    // music: the card appears only if assets/song.mp3 is uploaded
+    var a = new Audio('assets/song.mp3'); a.loop = true; a.volume = 0.25; a.preload = 'auto';
+    var player = document.getElementById('player'), pp = document.getElementById('pp');
+    function fmt(t) { t = Math.max(0, t | 0); return (t / 60 | 0) + ':' + ('0' + t % 60).slice(-2); }
+    a.addEventListener('loadedmetadata', function () { player.hidden = false; document.getElementById('dur').textContent = fmt(a.duration); });
+    a.addEventListener('timeupdate', function () {
+      document.getElementById('cur').textContent = fmt(a.currentTime);
+      document.getElementById('bar').style.width = (a.currentTime / (a.duration || 1) * 100) + '%';
+    });
+    function icon() { pp.innerHTML = a.paused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>'; pp.setAttribute('aria-label', a.paused ? 'Play' : 'Pause'); }
+    a.addEventListener('play', icon); a.addEventListener('pause', icon);
+    pp.addEventListener('click', function () { a.paused ? a.play() : a.pause(); });
+    document.getElementById('skip').addEventListener('click', function () { a.currentTime = 0; });
+    document.getElementById('seek').addEventListener('click', function (e) { var r = this.getBoundingClientRect(); a.currentTime = (e.clientX - r.left) / r.width * (a.duration || 0); });
+
+    var enter = document.getElementById('enter'), started = false;
+    enter.addEventListener('click', function () {
+      if (started) return; started = true;
+      enter.classList.add('gone');
+      document.getElementById('bv').play().catch(function () {});
+      if (a.readyState > 0) a.play().catch(function () {});
+      type();
+    });
+  })();
+  </script>
+</body>
+</html>
