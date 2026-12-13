@@ -51,7 +51,10 @@
     { "label": "Discord", "url": "https://discord.com/users/944509871208943676", "icon": "fa-brands fa-discord", "show": true },
     { "label": "Roblox", "url": "https://www.roblox.com/users/1784151161/profile", "icon": "fa-solid fa-cube", "show": true },
     { "label": "Instagram", "url": "https://instagram.com/xxt3ny", "icon": "fa-brands fa-instagram", "show": true },
-    { "label": "TikTok", "url": "https://tiktok.com/@xxt3ny", "icon": "fa-brands fa-tiktok", "show": true }
+    { "label": "TikTok", "url": "https://tiktok.com/@xxt3ny", "icon": "fa-brands fa-tiktok", "show": true },
+    { "label": "Block's Co", "url": "https://blocksco.moe.page/", "icon": "fa-solid fa-cubes", "show": true },
+    { "label": "Block's Co (eu.org)", "url": "https://blocksco.eu.org/", "icon": "fa-solid fa-globe", "show": true },
+    { "label": "blueboop.is-a.dev", "url": "https://blueboop.is-a.dev/", "icon": "fa-solid fa-link", "show": true }
   ],
   "widgets": [
     { "type": "discord", "side": "left", "title": "discord", "show": true },
