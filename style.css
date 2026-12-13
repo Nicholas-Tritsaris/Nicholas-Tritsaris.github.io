@@ -61,12 +61,13 @@ img { display: block; max-width: 100%; }
 .hero-inner { position: relative; max-width: 1100px; width: 100%; }
 /* Hero: the banner's look, built from real text and SVG */
 /* the Milky Way: one fixed layer over the whole page that turns and twists as you scroll */
-.galaxy-sky { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 6; pointer-events: none; mix-blend-mode: screen; }
+.galaxy-sky { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 6; pointer-events: none; }
 .hero-mark { position: relative; margin: 0 auto 30px; padding-top: 10px; will-change: transform; }
 .wordmark {
   position: relative; z-index: 2; margin: 0; line-height: .92; letter-spacing: -.02em; font-weight: 800;
   font-size: clamp(64px, 14vw, 168px); color: #e9e0ff;
   transform: perspective(900px) rotateX(14deg) rotate(-3deg);
+  will-change: transform; isolation: isolate;
   text-shadow:
     0 1px 0 #cdb8ff, 0 2px 0 #bba1fb, 0 3px 0 #a98af5, 0 4px 0 #9a78ee, 0 5px 0 #8b66e6,
     0 6px 0 #7d56dc, 0 7px 0 #6f48d0, 0 8px 0 #6240c2, 0 9px 0 #5636b0,
@@ -75,7 +76,7 @@ img { display: block; max-width: 100%; }
 .wordmark > span { display: inline-block; }
 .wordmark > span:last-child { color: #f3edff; }
 /* each letter bounces in a gentle wave */
-.wordmark .ch { display: inline-block; animation: letter-wave 2.6s cubic-bezier(.45,0,.35,1) infinite; animation-delay: calc(var(--i) * .11s); will-change: transform; }
+.wordmark .ch { display: inline-block; animation: letter-wave 2.6s cubic-bezier(.45,0,.35,1) infinite; animation-delay: calc(var(--i) * .11s); }
 @keyframes letter-wave {
   0%, 60%, 100% { transform: translateY(0) rotate(0) scale(1); }
   20% { transform: translateY(-.13em) rotate(-3deg) scale(1.04); }
