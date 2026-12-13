@@ -48,3 +48,14 @@ h1 { margin: 0; font-size: 40px; font-weight: 600; line-height: 1.15; min-height
 .foot a { text-decoration: underline; }
 /* kept on under reduce-motion: some PCs report it with animations switched on */
 @media (max-width: 520px) { h1 { font-size: 32px; } .links a { font-size: 26px; } }
+
+/* background video: plays muted straight away, sound comes on with the first click, tap or key */
+.bgvid { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.72); pointer-events: none; }
+.sound {
+  position: fixed; right: 18px; bottom: 18px; z-index: 6; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 17px; color: #fff; cursor: pointer;
+  background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: transform .15s, background .2s;
+}
+.sound:hover { transform: scale(1.08); background: rgba(0,0,0,.55); }
+.sound.on .fa-volume-xmark, .sound:not(.on) .fa-volume-high { display: none; }
