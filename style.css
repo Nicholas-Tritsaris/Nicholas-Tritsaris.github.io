@@ -18,6 +18,7 @@ body.gray .pfp:hover, body.gray .cover:hover img { filter: none; }
 /* sections that glide into place */
 .snap { height: 100svh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior: contain; }
 .snap::-webkit-scrollbar { display: none; }
+.sec[hidden], .dots button[hidden] { display: none; }
 .sec { min-height: 100svh; scroll-snap-align: start; position: relative; display: grid; place-items: center; padding: 40px 20px; overflow: hidden; }
 
 /* click to enter */
@@ -110,6 +111,20 @@ body.gray .banner video, body.gray .banner img { filter: grayscale(1) contrast(1
 .wid a.btn:hover { transform: translateY(-2px); }
 .wid p { margin: 0; line-height: 1.6; }
 
+/* projects */
+.projwrap { width: min(1150px, 100%); display: flex; flex-direction: column; gap: 20px; }
+.projwrap h2 { margin: 0; }
+.projs { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+.proj { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.proj .ptop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.proj .ptop i { font-size: 22px; }
+.proj .pstat { font-size: 11px; font-weight: 600; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.proj h3 { margin: 4px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.proj p { margin: 0; flex: 1; font-size: 15px; line-height: 1.65; color: var(--soft); }
+.proj .plinks { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; font-weight: 600; }
+.proj .plinks a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; transition: opacity .2s, transform .3s var(--ease); }
+.proj .plinks a:hover { opacity: .55; transform: translateY(-1px); }
+
 /* music */
 .musicwrap { width: min(1150px, 100%); }
 .player { padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; }
@@ -193,6 +208,7 @@ body.editing .stk.drag { cursor: grabbing; }
   .pfpwrap { width: 120px; height: 120px; } .sdot { width: 22px; height: 22px; right: 6px; bottom: 6px; border-width: 4px; }
   .bio { grid-template-columns: 1fr; padding-top: 22px; font-size: 14px; line-height: 1.65; }
   .cover { width: 60px; height: 60px; }
+  .projs { gap: 14px; } .proj { padding: 22px; } .proj p { font-size: 14px; }
   .dots { right: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {

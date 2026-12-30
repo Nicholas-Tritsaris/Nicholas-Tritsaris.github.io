@@ -28,7 +28,7 @@
     "name": "🛑TEHb",
     "useDiscordName": false,
     "showHandle": true,
-    "tagline": "ill do anything for money!!",
+    "tagline": "building things on the internet",
     "location": "Sydney, NSW",
     "avatar": { "source": "discord", "url": "assets/avatar.jpg" },
     "decoration": { "source": "discord", "url": "" },
@@ -55,6 +55,36 @@
     { "label": "Block's Co", "url": "https://blocksco.moe.page/", "icon": "fa-solid fa-cubes", "show": true },
     { "label": "Block's Co (eu.org)", "url": "https://blocksco.eu.org/", "icon": "fa-solid fa-globe", "show": true },
     { "label": "blueboop.is-a.dev", "url": "https://blueboop.is-a.dev/", "icon": "fa-solid fa-link", "show": true }
+  ],
+  "projectsTitle": "things I'm building",
+  "projects": [
+    {
+      "name": "Block's Co website",
+      "status": "live",
+      "icon": "fa-solid fa-cubes",
+      "text": "The site for our Roblox dev group, written in plain HTML, CSS and JavaScript, with a star field and floating glass cubes.",
+      "url": "https://blocksco.moe.page/",
+      "code": "https://github.com/Nicholas-Tritsaris/blocksco",
+      "show": true
+    },
+    {
+      "name": "Trunkline",
+      "status": "1.0 beta",
+      "icon": "fa-solid fa-diagram-project",
+      "text": "A web app that reads the repositories and gists in a GitHub account and draws them as one road map of the code.",
+      "url": "https://blocksco.moe.page/gitthingy.html",
+      "code": "",
+      "show": true
+    },
+    {
+      "name": "Hanshow shelf label lab",
+      "status": "in progress",
+      "icon": "fa-solid fa-tag",
+      "text": "Research into an electronic shelf label: my notes so far and a small Python test server. It doesn't program the label yet.",
+      "url": "",
+      "code": "https://github.com/Nicholas-Tritsaris/Nicholas-Tritsaris.github.io/tree/main/hanshow-lab",
+      "show": true
+    }
   ],
   "widgets": [
     { "type": "discord", "side": "left", "title": "discord", "show": true },

@@ -42,7 +42,7 @@
   /* ---------- editor shell ---------- */
   var ed = $('#editor'), tab = 'profile';
   ed.classList.add('ed');
-  var TABS = [['profile', 'profile'], ['look', 'look'], ['badges', 'badges'], ['links', 'connections'], ['widgets', 'widgets'], ['stickers', 'stickers'], ['music', 'music'], ['banner', 'banner + tab'], ['save', 'save + publish']];
+  var TABS = [['profile', 'profile'], ['look', 'look'], ['badges', 'badges'], ['links', 'connections'], ['projects', 'projects'], ['widgets', 'widgets'], ['stickers', 'stickers'], ['music', 'music'], ['banner', 'banner + tab'], ['save', 'save + publish']];
 
   function openEditor() {
     S.editing = true; document.body.classList.add('editing'); ed.hidden = false; draw(); bindStickers();
@@ -241,6 +241,21 @@
       b.appendChild(row);
     },
 
+    projects: function (b) {
+      text(b, 'section title', S.cfg, 'projectsTitle', 'projects');
+      list(b, S.cfg.projects, function (x) { return x.name; }, function (box, x) {
+        text(box, 'name', x, 'name');
+        area(box, 'description', function () { return x.text || ''; }, function (v) { x.text = v; });
+        text(box, 'status', x, 'status', 'live, beta, in progress…');
+        text(box, 'link to open it (optional)', x, 'url', 'https://');
+        text(box, 'link to the code (optional)', x, 'code', 'https://github.com/…');
+        text(box, 'icon (Font Awesome class)', x, 'icon', 'fa-solid fa-code');
+      }, 'show');
+      var row = el('div', 'btns');
+      btn(row, 'add project', function () { S.cfg.projects.push({ name: 'new project', status: '', icon: 'fa-solid fa-code', text: '', url: '', code: '', show: true }); changed(true); });
+      b.appendChild(row);
+    },
+
     widgets: function (b) {
       note(b, 'Widgets sit beside your profile card (left or right). On phones they stack under it.');
       var TYPES = [['discord', 'Discord status'], ['clock', 'clock'], ['spotify', 'now playing'], ['text', 'text'], ['image', 'image'], ['link', 'link button']];
@@ -268,7 +283,7 @@
       note(b, 'While the editor is open, drag stickers on the page to move them.');
       list(b, S.cfg.stickers, function (x) { return (x.kind === 'image' ? 'image' : x.value) + ' · ' + x.section; }, function (box, x) {
         if (x.kind === 'image') image(box, 'image', x, 'value'); else text(box, 'emoji or text', x, 'value');
-        select(box, 'section', x, 'section', [['top', 'top'], ['info', 'profile'], ['music', 'music']]);
+        select(box, 'section', x, 'section', [['top', 'top'], ['info', 'profile'], ['projects', 'projects'], ['music', 'music']]);
         var r = el('div', 'row2');
         var a = el('div'), c = el('div'); num(a, 'size (px)', x, 'size'); num(c, 'tilt (°)', x, 'rotate');
         r.appendChild(a); r.appendChild(c); box.appendChild(r);
@@ -346,7 +361,7 @@
 
   /* ---------- stickers on the page ---------- */
   function addSticker(s) {
-    var sec = ['top', 'info', 'music'].filter(function (id) { var r = document.getElementById(id).getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; })[0] || 'top';
+    var sec = ['top', 'info', 'projects', 'music'].filter(function (id) { var r = document.getElementById(id).getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; })[0] || 'top';
     s.section = sec; s.x = 8 + Math.random() * 20; s.y = 15 + Math.random() * 30; s.rotate = Math.round(Math.random() * 30 - 15);
     S.cfg.stickers.push(s); changed(true);
   }

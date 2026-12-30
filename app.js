@@ -58,7 +58,7 @@
     hero: { enterText: 'click to enter', words: ['tehb'], media: { type: 'video', url: 'assets/bg.mp4', poster: 'assets/bg-poster.jpg' }, scrollText: 'scroll for information' },
     profile: { name: 'TEHb', useDiscordName: false, showHandle: true, tagline: '', location: '', avatar: { source: 'discord', url: 'assets/avatar.jpg' },
       decoration: { source: 'discord', url: '' }, showStatus: true, showCustomStatus: true, banner: { source: 'discord', url: '' }, bio: [] },
-    badges: [], connections: [], widgets: [], stickers: [],
+    badges: [], connections: [], projectsTitle: '', projects: [], widgets: [], stickers: [],
     music: { fallback: '', fallbackTitle: '', fallbackArtist: '', showLyrics: true },
     credit: 'designed by hail codax!'
   };
@@ -81,6 +81,8 @@
         S.published = merge(DEFAULTS, pub);
         var d = null;
         try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+        // a draft from before projects existed must not blank them when it is published
+        if (d && !d.projects) { d.projects = S.published.projects; d.projectsTitle = S.published.projectsTitle; }
         S.cfg = d ? merge(DEFAULTS, d) : clone(S.published);
         S.draft = !!d;
         $('#draftpill').hidden = !S.draft;
@@ -265,6 +267,28 @@
     pb.classList.toggle('on', !!key);
   }
 
+  function renderProjects() {
+    var box = $('#projs'), n = 0; box.textContent = '';
+    $('#projTitle').textContent = S.cfg.projectsTitle || 'projects';
+    (S.cfg.projects || []).forEach(function (p) {
+      if (!p.show || !p.name) return;
+      var c = el('article', 'card proj r'); c.style.setProperty('--i', ++n);
+      var top = el('div', 'ptop'), ic = el('i', iconClass(p.icon || 'fa-solid fa-code')); ic.setAttribute('aria-hidden', 'true'); top.appendChild(ic);
+      if (p.status) top.appendChild(el('span', 'pstat', p.status));
+      c.appendChild(top); c.appendChild(el('h3', null, p.name));
+      var t = el('p'); rich(p.text, t); c.appendChild(t);
+      var links = el('div', 'plinks');
+      [[p.url, 'open', 'fa-solid fa-arrow-up-right-from-square'], [p.code, 'code', 'fa-brands fa-github']].forEach(function (l) {
+        var u = safeUrl(l[0]); if (!u) return;
+        var a = el('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', l[1] + ': ' + p.name);
+        a.appendChild(el('i', l[2])); a.appendChild(document.createTextNode(l[1])); links.appendChild(a);
+      });
+      if (links.children.length) c.appendChild(links);
+      box.appendChild(c);
+    });
+    $('#projects').hidden = $('#projDot').hidden = !n;
+  }
+
   function widget(w) {
     var box = el('div', 'wid');
     if (w.title) box.appendChild(el('h3', null, w.title));
@@ -337,7 +361,7 @@
   function renderCredit() { $('#credit').textContent = S.cfg.credit || 'designed by hail codax!'; }
 
   S.renderAll = function () {
-    applyTheme(); renderTab(); renderHero(); renderProfile(); renderWidgets(); renderStickers(); renderCredit();
+    applyTheme(); renderTab(); renderHero(); renderProfile(); renderProjects(); renderWidgets(); renderStickers(); renderCredit();
   };
 
   /* ---------- music + lyrics ---------- */

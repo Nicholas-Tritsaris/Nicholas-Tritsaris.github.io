@@ -12,16 +12,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>TEHb</title>
-  <meta name="description" content="TEHb: ill do anything for money!!">
+  <meta name="description" content="TEHb: building things on the internet">
   <meta property="og:title" content="TEHb">
-  <meta property="og:description" content="ill do anything for money!!">
+  <meta property="og:description" content="building things on the internet">
   <meta property="og:image" content="assets/avatar.jpg">
   <link rel="icon" id="favicon" href="assets/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link id="fontlink" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <button class="enter" id="enter" type="button"><span id="enterText">click to enter</span></button>
@@ -29,6 +29,7 @@
   <nav class="dots" id="dots" aria-label="Section navigation">
     <button type="button" class="on" data-go="top" aria-label="Go to the top"></button>
     <button type="button" data-go="info" aria-label="Go to the profile"></button>
+    <button type="button" data-go="projects" id="projDot" aria-label="Go to the projects"></button>
     <button type="button" data-go="music" aria-label="Go to the music"></button>
   </nav>
 
@@ -68,6 +69,14 @@
       <div class="stickers" data-sec="info"></div>
     </section>
 
+    <section id="projects" class="sec">
+      <div class="projwrap">
+        <h2 class="plabel r" id="projTitle"></h2>
+        <div class="projs" id="projs"></div>
+      </div>
+      <div class="stickers" data-sec="projects"></div>
+    </section>
+
     <section id="music" class="sec">
       <div class="musicwrap">
         <article class="card player r" id="player">
@@ -103,7 +112,7 @@
 
   <aside class="editor" id="editor" hidden aria-label="Site editor"></aside>
 
-  <script src="app.js?v=2"></script>
-  <script src="editor.js?v=2"></script>
+  <script src="app.js?v=3"></script>
+  <script src="editor.js?v=3"></script>
 </body>
 </html>
